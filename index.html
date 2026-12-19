@@ -330,6 +330,22 @@
     }
     .gallery img { width: 100%; height: auto; transition: transform 0.5s ease, filter 0.3s; filter: saturate(0.95); }
     .gallery button:hover img { transform: scale(1.03); filter: none; }
+    .btn[hidden] { display: none; }
+    .insta { margin-top: 40px; }
+    .insta__card {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+      padding: clamp(22px, 3vw, 34px);
+      border: 1px solid rgba(110, 255, 190, 0.35);
+      border-radius: 20px;
+      background: rgba(3, 16, 11, 0.55);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .insta__card strong { font-family: var(--display); font-weight: 400; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .insta__card span { color: var(--muted); max-width: 44ch; }
+    .insta__card .actions { margin-top: 14px; }
+    .insta__card button.btn { cursor: pointer; font: inherit; font-weight: 500; }
+    .insta__frame { margin-top: 20px; height: 680px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+    .insta__frame iframe { width: 100%; height: 100%; border: 0; }
     .gallery-empty {
       margin-top: 40px;
       padding: 22px 24px;
@@ -520,7 +536,17 @@
 
       <div class="wrap">
         <div class="gallery" id="gallery" aria-label="Car photography gallery"></div>
-        <p class="gallery-empty" id="gallery-empty" hidden>Car photos go here. Add them to <code>images/cars/</code> and they appear automatically. The full feed is on <a href="https://www.instagram.com/_dream_making_" target="_blank" rel="noopener">Instagram</a>.</p>
+        <div class="insta" id="gallery-empty" hidden>
+          <div class="insta__card">
+            <strong>@_dream_making_</strong>
+            <span>Car photography, reels and everything else I post, live from Instagram.</span>
+            <div class="actions">
+              <button class="btn btn--primary" type="button" id="insta-load">Show the feed here</button>
+              <a class="btn" href="https://www.instagram.com/_dream_making_" target="_blank" rel="noopener">Open Instagram</a>
+            </div>
+          </div>
+          <div class="insta__frame" id="insta-frame" hidden></div>
+        </div>
       </div>
     </section>
 
@@ -886,6 +912,17 @@
         }
         if (!found) empty.hidden = false;
       })();
+
+      document.getElementById('insta-load').addEventListener('click', e => {
+        const frame = document.getElementById('insta-frame');
+        const f = document.createElement('iframe');
+        f.src = 'https://www.instagram.com/_dream_making_/embed';
+        f.title = 'Instagram feed of _dream_making_';
+        f.loading = 'lazy';
+        frame.replaceChildren(f);
+        frame.hidden = false;
+        e.currentTarget.hidden = true;
+      });
 
       box.addEventListener('click', e => { if (e.target === box || e.target.closest('.lb-close')) box.close(); });
     })();
